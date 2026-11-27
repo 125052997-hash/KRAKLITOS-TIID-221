@@ -14,7 +14,7 @@
     
 <div class="navbar bg-base-100 shadow-sm">
   <div class="flex-1">
-    <a class="btn btn-ghost text-xl">daisyUI</a>
+    <a class="btn btn-ghost text-xl">Crayola</a>
   </div>
   <div class="flex gap-2">
     <input type="text" placeholder="Search" class="input w-24 md:w-auto" />
@@ -53,12 +53,14 @@
 <!-- Navbar -->
 
 <!-- Inicio Contenido -->
-    {% block content %} 
-    
-    {% endblock %}
+
+  <main class="min-h-[70vh] max-w-6xl mx-auto px-4 py-8">
+  {% block content %}
+  {% endblock %}
+</main>
 
 <!-- Footer -->
-
+{% block admin %}
 <footer class="footer sm:footer-horizontal bg-base-300 text-base-content p-10">
   <nav>
     <h6 class="footer-title">Services</h6>
@@ -119,5 +121,7 @@
 
 </body>
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+{% endblock %}
+
 
 </html>
