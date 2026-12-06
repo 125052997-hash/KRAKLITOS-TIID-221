@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Crayola</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-base-100 min-h-screen flex items-center justify-center p-4">
+
+    <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full max-w-md border p-6 shadow-sm">
+        <legend class="fieldset-legend text-base font-semibold">Crayola</legend>
+
+        <div class="mb-4">
+            <h1 class="text-2xl font-bold text-base-content">Registro de usuarios</h1>
+            <p class="text-sm text-base-content/70 mt-1">Completa los datos para crear una cuenta</p>
+        </div>
+
+        <form action="/registro" method="POST" class="flex flex-col gap-3">
+            <div>
+                <label class="label text-sm font-medium">Nombre(s)</label>
+                <input type="text" name="nombre" placeholder="Ej. Juan Carlos" class="input input-bordered w-full bg-base-100" required />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="label text-sm font-medium">Apellido paterno</label>
+                    <input type="text" name="apellido_p" placeholder="Apellido paterno" class="input input-bordered w-full bg-base-100" required />
+                </div>
+
+                <div>
+                    <label class="label text-sm font-medium">Apellido materno</label>
+                    <input type="text" name="apellido_m" placeholder="Apellido materno" class="input input-bordered w-full bg-base-100" required />
+                </div>
+            </div>
+
+            <div>
+                <label class="label text-sm font-medium">Correo</label>
+                <input type="email" name="correo" placeholder="correo@ejemplo.com" class="input input-bordered w-full bg-base-100" required />
+            </div>
+
+            <div>
+                <label class="label text-sm font-medium">Contraseña</label>
+                <input type="password" name="password" placeholder="••••••••" class="input input-bordered w-full bg-base-100" required />
+            </div>
+
+            <div>
+                <label for="id_rol" class="label text-sm font-medium">Rol</label>
+                <select name="id_rol" id="id_rol" class="select select-bordered w-full bg-base-100">
+                    <option value="1">Administrador</option>
+                    <option value="2" selected>Usuario</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-neutral w-full mt-3">Registrarse</button>
+        </form>
+
+        <div class="mt-4 text-center">
+            <a href="{{ url_for('logout') }}" class="btn btn-ghost btn-sm w-full">Regresar</a>
+        </div>
+    </fieldset>
+
+</body>
+</html>
